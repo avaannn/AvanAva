@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- I1 Dot A status-bar icon (v1.5): white monochrome silhouette of the
+     Dot A logo — tall geometric A (height > width), dot crossbar.
+     Android tints notification small icons; fill is white on transparent. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Left stroke: base (5.2,19.5) to apex (11.6,4.5), ~2.4 wide -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M3.9,19.5 L10.5,4.5 L12.7,4.5 L6.6,19.5 Z" />
+    <!-- Right stroke: apex (12.4,4.5) to base (18.8,19.5) -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M11.3,4.5 L13.5,4.5 L20.1,19.5 L17.4,19.5 Z" />
+    <!-- Dot crossbar -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M12,12.4 m-1.7,0 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0" />
+</vector>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AvanAva</string>
+    <string name="accessibility_service_label">AvanAva dictation typing</string>
+    <string name="accessibility_service_description">Lets the AvanAva floating button type your transcription (Farsi / Persian or English) into the text field you are using, for example a WhatsApp or Telegram message box, as you speak or when you finish, and undo that typing. It is used only while you dictate, only for the focused text field. It does not read, log, or send your screen content anywhere; transcription happens entirely on your phone.</string>
+</resources>
