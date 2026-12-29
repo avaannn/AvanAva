@@ -222,9 +222,7 @@ Host-side stress tests for the long-text logic live in `tests/`
 students to think in two languages. Both are harder than they look.
 
 - Email: avann.elt@gmail.com
-- Instagram: [@avands](https://instagram.com/avands)
 - Telegram: [@avanelt](https://t.me/avanelt)
-- WhatsApp: avands
 
 ## License
 
