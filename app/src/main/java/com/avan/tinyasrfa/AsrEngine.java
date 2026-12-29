@@ -60,6 +60,8 @@ final class AsrEngine {
         default void onCommitted(String committed, String partial) {}
         /** v1.4: current partial (still-changing) text, throttled. */
         default void onPartialText(String partial) {}
+        /** v1.6: native ASR is falling behind real time on this CPU. */
+        default void onSlowCpu() {}
     }
 
     private static final AsrEngine INSTANCE = new AsrEngine();
@@ -219,7 +221,21 @@ final class AsrEngine {
     private File extractAsset(Context ctx, String asset, String outName) throws Exception {
         File out = new File(ctx.getFilesDir(), outName);
         File done = new File(ctx.getFilesDir(), outName + ".ok");
-        if (out.exists() && out.length() > 0 && done.exists()) return out;
+        if (out.exists() && out.length() > 0 && done.exists()) {
+            // .ok stores expected size (v1.6); older empty marker accepted
+            // only if file is plausibly complete (>1MB for models/VAD).
+            try {
+                String marker = new String(java.nio.file.Files.readAllBytes(
+                        done.toPath()), "UTF-8").trim();
+                if (marker.isEmpty() ? out.length() > 1000000
+                        : Long.parseLong(marker) == out.length()) return out;
+            } catch (Throwable ignored) {}
+            // Corrupt/truncated extraction: redo it cleanly.
+            out.delete(); done.delete();
+        }
+        long usable = ctx.getFilesDir().getUsableSpace();
+        if (usable > 0 && usable < 45L * 1024 * 1024 && !out.exists())
+            throw new java.io.IOException("Not enough storage to unpack model.");
         // Write to a temp file and rename, so an interrupted first run can
         // never leave a truncated model that later loads as corrupt.
         File tmp = new File(ctx.getFilesDir(), outName + ".tmp");
@@ -235,8 +251,9 @@ final class AsrEngine {
             throw new java.io.IOException("Cannot replace " + outName);
         if (!tmp.renameTo(out))
             throw new java.io.IOException("Cannot install " + outName);
-        //noinspection ResultOfMethodCallIgnored
-        done.createNewFile();
+        try (FileOutputStream fos = new FileOutputStream(done)) {
+            fos.write(String.valueOf(out.length()).getBytes("UTF-8"));
+        }
         CrashLog.breadcrumb("extracted " + asset + " -> " + out.length() + " bytes");
         return out;
     }
@@ -331,6 +348,8 @@ final class AsrEngine {
                 long lastPartialPostMs = 0;
                 int readErrors = 0;
                 boolean firstPush = true;
+                long audioMsTotal = 0, pushMsTotal = 0;
+                boolean slowNotified = false;
                 while (recording) {
                     int read;
                     try {
@@ -362,7 +381,20 @@ final class AsrEngine {
                     postSafe("onAmplitude", () -> listener.onAmplitude(amp));
                     silenceMs = rms < 0.01 ? silenceMs + 100 : 0;
 
+                    long pushStart = System.nanoTime();
                     boolean committedChanged = session.apply(nativePush(pcm));
+                    pushMsTotal += (System.nanoTime() - pushStart) / 1000000;
+                    audioMsTotal += read * 1000L / sr;
+                    // Slow-CPU safeguard: if ASR compute persistently takes
+                    // longer than the audio it processes, tell the UI once
+                    // so live typing can fall back to insert-on-stop.
+                    if (!slowNotified && audioMsTotal >= 5000
+                            && pushMsTotal > audioMsTotal * 1.15) {
+                        slowNotified = true;
+                        CrashLog.breadcrumb("slow CPU: push=" + pushMsTotal
+                                + "ms audio=" + audioMsTotal + "ms");
+                        postSafe("onSlowCpu", () -> listener.onSlowCpu());
+                    }
                     if (committedChanged) {
                         String committed = session.committedText();
                         String partial = session.partialText();

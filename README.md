@@ -11,7 +11,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white" alt="Android 8.0+">
-  <img src="https://img.shields.io/badge/version-1.5-2E7CF6" alt="Version 1.5">
+  <img src="https://img.shields.io/badge/version-1.6%20universal-2E7CF6" alt="Version 1.6 universal">
   <img src="https://img.shields.io/badge/recognition-100%25%20on--device-111113" alt="100% on-device">
   <img src="https://img.shields.io/badge/license-GPLv3-blue" alt="GPLv3">
 </p>
@@ -26,8 +26,8 @@ no internet connection needed for recognition — both language models are
 bundled in the APK and run entirely on the device.
 
 <p align="center">
-  <a href="https://drive.google.com/file/d/1r5zCSV_G1oshtgOfrgB-cNCxRHUUiJHe/view?usp=drivesdk">
-    <img src="https://img.shields.io/badge/⬇%20Download-AvanAva%20v1.5%20APK%20(~71%20MB)-2E7CF6?style=for-the-badge" alt="Download AvanAva v1.5 APK">
+  <a href="https://drive.google.com/file/d/1_L6yGF6M0J8mcRgEluJvtWdXwVdU_MZD/view?usp=drivesdk">
+    <img src="https://img.shields.io/badge/⬇%20Download-AvanAva%20v1.6%20Universal%20APK%20(~77%20MB)-2E7CF6?style=for-the-badge" alt="Download AvanAva v1.6 Universal APK">
   </a>
 </p>
 
@@ -96,8 +96,8 @@ there is no network code path for recognition at all.
 
 ## Install
 
-1. **[Download the v1.5 APK](https://drive.google.com/file/d/1r5zCSV_G1oshtgOfrgB-cNCxRHUUiJHe/view?usp=drivesdk)**
-   (~71 MB, Android 8.0+ / API 26, **arm64-v8a** devices only — most
+1. **[Download the v1.6 Universal APK](https://drive.google.com/file/d/1_L6yGF6M0J8mcRgEluJvtWdXwVdU_MZD/view?usp=drivesdk)**
+   (~77 MB, Android 8.0+ / API 26, **universal** — arm64-v8a, armeabi-v7a, x86_64 and x86, so it installs on any Android phone CPU; most
    modern phones)
 2. The APK is signed with a debug key and is not on the Play Store, so
    Android will ask you to allow installing from your browser/files
@@ -112,8 +112,8 @@ there is no network code path for recognition at all.
      *Settings → Apps → AvanAva → ⋮ → Allow restricted settings*, then
      enable AvanAva under Accessibility
 
-Package `com.avan.tinyasrfa`, version 1.5, minSdk 26, targetSdk 34,
-arm64-v8a only.
+Package `com.avan.tinyasrfa`, version 1.6, minSdk 26, targetSdk 34,
+universal (arm64-v8a + armeabi-v7a + x86_64 + x86).
 
 ## Usage
 
@@ -155,7 +155,7 @@ Android shows its standard warnings. The Accessibility service only
 inserts/undoes your dictated text in the focused field.
 
 **Which phones are supported?**
-Android 8.0+ on arm64-v8a (64-bit ARM) — most phones from recent years.
+Android 8.0+ on any CPU: arm64-v8a, armeabi-v7a (32-bit ARM, NEON), x86_64 or x86. On slower phones live typing automatically falls back to insert-on-stop.
 
 **Can I dictate long texts?**
 Yes — recognition runs in the background with session segmentation at
@@ -164,6 +164,7 @@ stay responsive.
 
 ## Changelog
 
+- **v1.6 Universal** — installs on any Android 8+ phone CPU (arm64 + 32-bit ARM + x86_64 + x86), stability audit (rotation reclamp, overlay permission recheck, model extraction validation, slow-CPU live-typing fallback).
 - **v1.5** — Persian/English app language with RTL, compact home
   (lower half at 50%), transparent-logo Settings, Dot A status-bar
   icon, responsiveness improvements

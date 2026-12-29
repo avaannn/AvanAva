@@ -83,7 +83,7 @@ public class MainActivity extends Activity {
 
     private final Runnable timerTick = new Runnable() {
         @Override public void run() {
-            if (!recording) return;
+            if (!recording || timer == null) return;
             long s = (System.currentTimeMillis() - recordStartMs) / 1000;
             timer.setText(L.num(MainActivity.this, String.format(Locale.US,
                     "%02d:%02d", s / 60, s % 60)) + " · " + L.s(MainActivity.this, "on_device"));
@@ -94,7 +94,7 @@ public class MainActivity extends Activity {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         CrashLog.install(this);
-        CrashLog.breadcrumb("MainActivity onCreate start v1.5");
+        CrashLog.breadcrumb("MainActivity onCreate start v1.6");
         try {
             faFont = Ui.faFont(this, false);
             faFontBold = Ui.faFont(this, true);

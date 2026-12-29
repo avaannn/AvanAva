@@ -124,7 +124,7 @@ final class L {
                 "برای پنهان کردن دکمهٔ شناور، آن را به ✕ پایین صفحه بکشید. "
                 + "دسترسی‌پذیری فقط برای تایپ در کادر متنی فعال به کار می‌رود؛ "
                 + "هیچ چیزی خوانده، ثبت یا ارسال نمی‌شود.");
-        put("version_footer", "Avan Samani · Version 1.5",
+        put("version_footer", "Avan Samani · Version 1.6",
                 "آوان سامانی · نسخهٔ ۱.۵");
         put("mic_already", "Microphone is already allowed.",
                 "دسترسی به میکروفون از قبل مجاز است.");
@@ -216,6 +216,8 @@ final class L {
                 "مشغول است — لحظه‌ای دیگر دوباره تلاش کنید");
         put("live_paused", "Live typing paused — text will be copied at stop.",
                 "تایپ زنده متوقف شد — متن هنگام توقف کپی می‌شود.");
+        put("slow_cpu", "Slow phone — live typing off, text inserts at stop.",
+                "گوشی کند است — تایپ زنده خاموش شد، متن هنگام توقف درج می‌شود.");
         put("final_copied_note", "Final text copied — live text left as typed.",
                 "متن نهایی کپی شد — متن زنده همان‌طور که تایپ شده ماند.");
         put("part_typed_note", "Part typed live; full text copied — paste to continue.",

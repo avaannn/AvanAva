@@ -22,9 +22,9 @@ overlay = pathlib.Path("app/src/main/java/com/avan/tinyasrfa/OverlayService.java
 assert "R.drawable.ic_stat_dot_a" in overlay, "Dot A status icon missing"
 assert "ic_btn_speak_now" not in overlay, "old mic status icon still used"
 contact = pathlib.Path("app/src/main/java/com/avan/tinyasrfa/ContactActivity.java").read_text()
-assert "1.5" in contact and "1.4.1" not in contact, "contact version must be 1.5"
+assert "1.6" in contact and "AvanAva 1.5" not in contact, "contact version must be 1.6"
 strings = pathlib.Path("app/src/main/java/com/avan/tinyasrfa/L.java").read_text()
-assert "Version 1.5" in strings, "settings footer version missing"
+assert "Version 1.6" in strings, "settings footer version missing"
 # every L.s key used in sources exists in L.java
 import re
 defined = set(re.findall(r'put\("([a-z_]+)"', strings))
@@ -32,3 +32,10 @@ for f in pathlib.Path("app/src/main/java/com/avan/tinyasrfa").glob("*.java"):
     for key in re.findall(r'L\.s\([^,]+,\s*"([a-z_]+)"\)', f.read_text()):
         assert key in defined, f"{f.name}: missing L key {key}"
 print("StartupOrderCheck v1.5: OK")
+
+# v1.6 universal + stability
+assert "onSlowCpu" in overlay, "slow-CPU fallback missing"
+assert "onConfigurationChanged" in overlay, "rotation reclamp missing"
+engine = pathlib.Path("app/src/main/java/com/avan/tinyasrfa/AsrEngine.java").read_text()
+assert "slow CPU" in engine and "Not enough storage" in engine
+print("StartupOrderCheck v1.6: OK")

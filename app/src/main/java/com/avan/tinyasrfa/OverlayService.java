@@ -74,6 +74,7 @@ public class OverlayService extends Service {
     private String livePrefix = "";
     private String dictationLang = TextLogic.LANG_FA;
     private boolean liveNoteShown = false;
+    private boolean liveSlow = false;
     private TextView busyLabel;
     private Button busyCancel;
     private Typeface faFont;
@@ -146,6 +147,21 @@ public class OverlayService extends Service {
         // Not sticky: a background restart could not legally start a
         // microphone foreground service; the user toggles it back on.
         return START_NOT_STICKY;
+    }
+
+    @Override public void onConfigurationChanged(
+            android.content.res.Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        try {
+            // Rotation / fold / multi-window: keep button on-screen.
+            if (overlayAdded && params != null) {
+                clampParamsToScreen(dp(64), dp(64));
+                wm.updateViewLayout(overlayRoot, params);
+            }
+            if (dismissShown) { hideDismissTarget(); }
+        } catch (Throwable t) {
+            CrashLog.recordCaught("overlay config change", t);
+        }
     }
 
     @Override public void onDestroy() {
@@ -304,6 +320,7 @@ public class OverlayService extends Service {
     }
 
     private void onButtonTapInner() {
+        if (!Settings.canDrawOverlays(this)) { hideAndStop(); return; }
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO)
                 != PackageManager.PERMISSION_GRANTED) {
             showMessageCapsule(L.s(this, "allow_mic_app"), 2600);
@@ -332,6 +349,7 @@ public class OverlayService extends Service {
         live = null;
         livePrefix = "";
         liveNoteShown = false;
+        liveSlow = false;
         if (Prefs.liveTyping(this)) {
             InsertService svc = InsertService.get();
             if (svc != null) live = svc.beginLive();
@@ -721,6 +739,17 @@ public class OverlayService extends Service {
                 partialView.setText(L.s(OverlayService.this, "live_paused"));
         }
 
+        @Override public void onSlowCpu() {
+            try {
+                if (live != null && !live.bailed) {
+                    liveSlow = true;
+                    live.bailed = true; // stop live appends; insert at stop
+                    if (state == State.RECORDING && partialView != null)
+                        partialView.setText(L.s(OverlayService.this, "slow_cpu"));
+                }
+            } catch (Throwable t) { CrashLog.recordCaught("onSlowCpu", t); }
+        }
+
         @Override public void onAmplitude(float amp) {
             try {
                 if (state == State.RECORDING && waveView != null) waveView.push(amp);
@@ -781,6 +810,15 @@ public class OverlayService extends Service {
                     showPreviewCard(text,
                             L.s(OverlayService.this, "final_copied_note"), true);
                     return;
+                }
+                if (liveSlow) {
+                    // Slow-CPU fallback: insert/reconcile remainder at stop.
+                    String desired = livePrefix + text;
+                    if (svc.liveReconcile(s, desired)) {
+                        lastUndo = s.toToken();
+                        showUndoCapsule(L.s(OverlayService.this, "inserted"));
+                        return;
+                    }
                 }
                 // Bailed mid-session: part is typed, full text copied.
                 showPreviewCard(text,

@@ -59,7 +59,7 @@ public class ContactActivity extends Activity {
         root.addView(spacer, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
 
-        TextView version = text(L.fa(this) ? "آوان‌آوا ۱.۵" : "AvanAva 1.5",
+        TextView version = text(L.fa(this) ? "آوان‌آوا ۱.۶" : "AvanAva 1.6",
                 12, Ui.MUTED, false);
         version.setGravity(Gravity.CENTER);
         root.addView(version);
