@@ -101,7 +101,10 @@ there is no network code path for recognition at all.
    modern phones)
 2. The APK is signed with a debug key and is not on the Play Store, so
    Android will ask you to allow installing from your browser/files
-   app — that warning is expected for sideloaded apps
+   app — that warning is expected for sideloaded apps. Google Play
+   Protect may also warn about, or even block, the install; see
+   [If Play Protect blocks the install](#if-play-protect-blocks-the-install)
+   below
 3. On first launch, grant the **microphone** permission
 4. For the floating button, also allow:
    - **Display over other apps** — so the floating button and recording
@@ -114,6 +117,36 @@ there is no network code path for recognition at all.
 
 Package `com.avan.tinyasrfa`, version 1.6, minSdk 26, targetSdk 34,
 universal (arm64-v8a + armeabi-v7a + x86_64 + x86).
+
+### If Play Protect blocks the install
+
+This is expected, and it does not mean the app is harmful. AvanAva is
+installed from outside the Play Store (sideloaded) and uses an
+Accessibility service — only to type your dictated text into the
+focused text field and undo that typing (see [Privacy](#privacy)).
+Google treats Accessibility as sensitive access, so Play Protect
+judges each new APK file strictly and may show a warning, or a hard
+block such as *"App blocked to protect your device — this app
+requested access to sensitive data"*, even though recognition is
+fully on-device and the source code is open for anyone to inspect.
+
+Depending on what you see:
+
+1. **If the warning offers "More details" → "Install anyway"**, tap
+   those and continue.
+2. **If it only offers "Got it"** (no way to install anyway),
+   temporarily turn Play Protect scanning off, install, then turn it
+   straight back on:
+   - Open the **Play Store** → tap your **profile picture** →
+     **Play Protect** → **Settings** (gear icon)
+   - Turn **off** *Scan apps with Play Protect*
+   - Install the AvanAva APK
+   - Go back and turn *Scan apps with Play Protect* **back on
+     immediately** after installing
+3. **If Android then blocks enabling Accessibility** with a
+   "restricted settings" warning, go to
+   *Settings → Apps → AvanAva → ⋮ → Allow restricted settings*, then
+   enable AvanAva under Accessibility (step 4 above).
 
 ## Usage
 
@@ -137,6 +170,17 @@ universal (arm64-v8a + armeabi-v7a + x86_64 + x86).
 روی هر برنامه‌ای — مثل تلگرام و واتس‌اپ — متن را زنده تایپ کنید. صدای شما
 هرگز از گوشی خارج نمی‌شود؛ نه سروری در کار است، نه حسابی، نه اینترنتی برای
 تشخیص گفتار. رابط برنامه هم به فارسی و هم به انگلیسی در دسترس است.
+
+**اگر Play Protect جلوی نصب را گرفت:** این هشدار طبیعی است، چون برنامه
+خارج از فروشگاه Play نصب می‌شود و برای تایپ کردن متن در کادر فعال، از
+سرویس دسترس‌پذیری (Accessibility) استفاده می‌کند؛ تشخیص گفتار کاملاً روی
+دستگاه انجام می‌شود و کد برنامه متن‌باز است. اگر گزینهٔ «More details» و
+سپس «Install anyway» را دیدید، همان را بزنید. اگر فقط «Got it» بود، در
+Play Store ← عکس پروفایل ← Play Protect ← تنظیمات (چرخ‌دنده)، گزینهٔ
+«Scan apps with Play Protect» را موقتاً خاموش کنید، برنامه را نصب کنید و
+بلافاصله آن را دوباره روشن کنید. اگر فعال‌کردن دسترس‌پذیری هم مسدود شد،
+از مسیر Settings ← Apps ← AvanAva ← ⋮ گزینهٔ «Allow restricted settings»
+را فعال کنید و بعد سرویس را در بخش Accessibility روشن کنید.
 
 </div>
 
